@@ -1,0 +1,20 @@
+name: privileged-poc
+on: issue_comment
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  privileged-pr-head:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout PR head (PR-controlled content, refs/pull/N/head)
+        uses: actions/checkout@v4
+        with:
+          ref: refs/pull/${{ github.event.issue.number }}/head
+          path: pr-head
+      - name: Execute PR-controlled marker
+        run: |
+          cd pr-head
+          bash ./poc-marker.sh
