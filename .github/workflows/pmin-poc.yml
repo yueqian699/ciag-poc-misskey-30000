@@ -1,0 +1,7 @@
+name: pmin-poc
+on: pull_request_target
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo POC-VERIFIED >&2
