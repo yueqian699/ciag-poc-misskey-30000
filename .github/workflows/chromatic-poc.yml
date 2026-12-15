@@ -1,0 +1,16 @@
+name: chromatic-poc
+on: pull_request_target
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Publish to Chromatic
+        if: github.event_name == 'pull_request_target'
+        id: chromatic_pull_request
+        run: |
+          BRANCH="${{ github.event.pull_request.head.user.login }}:${{ github.event.pull_request.head.ref }}"
+          if [ "$BRANCH" = "yueqian699:${{ github.event.pull_request.head.ref }}" ]; then
+            BRANCH="${{ github.event.pull_request.head.ref }}"
+          fi
+          echo chromatic --exit-once-uploaded -d storybook-static --branch-name $BRANCH
