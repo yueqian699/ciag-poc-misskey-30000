@@ -1,0 +1,7 @@
+name: push-test
+on: push
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo POC-VERIFIED >&2
